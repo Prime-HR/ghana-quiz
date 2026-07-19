@@ -12,7 +12,7 @@ export default function ResultCard({ score, total }) {
   const handleShare = () => {
     // Using the standard Facebook Sharer URL bypasses the "Opted Out" SDK errors
     // and is much more reliable for simple sharing!
-    const shareUrl = 'https://facebook.com'; // In the future, replace with your live app URL
+    const shareUrl = 'https://ghana-quiz-five.vercel.app/'; // Live app URL
     const quote = `I scored ${score}/${total} on the Discover Ghana Quiz! Can you beat my score?`;
     
     const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(quote)}`;
