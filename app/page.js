@@ -1,66 +1,34 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+import { useState } from 'react';
+import Quiz from '../components/Quiz';
 
 export default function Home() {
+  const [started, setStarted] = useState(false);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="app-container">
+      {!started ? (
+        <div className="glass-card" style={{ textAlign: 'center' }}>
+          <h1 className="title">Ghana: News & History</h1>
+          <p className="subtitle">Test your knowledge on current events and history!</p>
+          
+          <img 
+            src="https://upload.wikimedia.org/wikipedia/commons/1/19/Flag_of_Ghana.svg" 
+            alt="Flag of Ghana" 
+            style={{ width: '200px', borderRadius: '10px', boxShadow: '0 4px 8px rgba(0,0,0,0.1)', margin: '0 auto 2rem' }}
+          />
+
+          <p style={{ fontSize: '1.2rem', marginBottom: '2rem', color: '#444' }}>
+            From today's headlines to "On This Day" historical facts, see how well you know the Gateway to Africa. Learn something new with every question!
           </p>
+          
+          <button className="btn-primary" onClick={() => setStarted(true)}>
+            Start Challenge
+          </button>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      ) : (
+        <Quiz />
+      )}
+    </main>
   );
 }
